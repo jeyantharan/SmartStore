@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smart Store: Jaffna fashion e-commerce
 
-## Getting Started
+An animated storefront built with Next.js 16 (App Router, Cache Components), Tailwind CSS v4, Motion, GSAP and Lenis. Customers fill a cart and checkout form, and the order opens in WhatsApp, ready to send. There is no backend and no payment gateway.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start   # production
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Things to replace before launch
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+|---|---|
+| WhatsApp number, phone, email, address, hours, social links, domain | `src/config/site.ts` |
+| Products (names, prices, sizes, colours, photos) | `src/data/products.ts` |
+| Category names, blurbs and photos | `src/data/categories.ts` |
+| Sale end date for the countdown | `saleEndsAt` in `src/config/site.ts` |
+| Delivery fees and free-delivery threshold | `delivery` in `src/config/site.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The product photos are **Unsplash placeholders**. Some show other brands' logos, so replace them with Smart Store's own photos. Put the files in `public/products/` and use paths like `/products/scarlet-dress-1.jpg` in `products.ts`.
 
-## Learn More
+## Logo
 
-To learn more about Next.js, take a look at the following resources:
+The logo is recreated as vector paths in `src/lib/logo.ts`. The original file is kept at `public/brand/smart-store-logo-original.jpg`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/components/ui/LogoMark.tsx`: the animated SVG mark (the bag lifts and the handle swings on hover; it builds itself on the intro screen)
+- `src/components/ui/Logo.tsx`: the mark with the gold "Smart Store" wordmark (Lora Bold) and tagline
+- `public/brand/smart-store-mark.svg`: standalone vector for print and social media
+- `src/app/icon.svg`, `favicon.ico`, `apple-icon.png`, `opengraph-image.tsx`: the browser tab icon, iPhone home-screen icon and link-preview image
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How ordering works
 
-## Deploy on Vercel
+1. Cart and wishlist are saved in the browser (`localStorage`, via Zustand).
+2. Checkout validates the form, then `src/lib/whatsapp.ts` builds the order message (order ID, items, totals, customer details).
+3. `https://wa.me/<number>?text=…` opens. The customer taps **Send**, and you confirm the order in WhatsApp.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project map
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/app/            routes: /, /shop, /product/[slug], /cart, /checkout, /wishlist, /about, /contact
+src/components/
+  layout/           Navbar, MobileMenu, CartDrawer, SearchOverlay, Footer, Preloader, RouteTransition
+  motion/           Reveal, Stagger, SplitText, Magnetic, Marquee, Counter, Tilt, CustomCursor, ParallaxImage
+  home/             Hero, TickerBands, CategoryScroller (GSAP pin), FeaturedGrid, SaleBanner, BestSellers, WhyUs, Community
+  shop/ product/ cart/ ui/
+src/store/          cart, wishlist, ui (Zustand)
+src/lib/            whatsapp, pricing, format, shopFilters, flyToCart, gsap
+```
+
+## Notes
+
+- Animations respect the OS **Reduce motion** setting. When it is on, the preloader, smooth scrolling, the GSAP scroll scenes and the custom cursor are turned off. To see the full effects, turn it off in macOS: System Settings → Accessibility → Display → Reduce motion.
+- Cache Components is enabled. Code that reads URL data (`usePathname`, `useSearchParams`, `params`) sits inside `<Suspense>`. See `node_modules/next/dist/docs/` for this Next.js version's rules.
