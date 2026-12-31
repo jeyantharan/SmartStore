@@ -64,11 +64,11 @@ export function ProductView({ product }: { product: Product }) {
 
   return (
     <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-      <motion.div initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }} className="lg:sticky lg:top-28 lg:self-start">
+      <motion.div initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }} className="min-w-0 lg:sticky lg:top-28 lg:self-start">
         <Gallery images={product.images} name={product.name} mediaRef={mediaRef} />
       </motion.div>
 
-      <div className="flex flex-col">
+      <div className="flex min-w-0 flex-col">
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="flex flex-wrap items-center gap-3">
           {category && (
             <Link href={`/shop?category=${category.slug}`} className="text-xs font-bold uppercase tracking-[0.3em] text-blood hover:underline">
@@ -93,7 +93,7 @@ export function ProductView({ product }: { product: Product }) {
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-bone-muted">
               Colour: <span className="text-white">{color}</span>
             </p>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
               {product.colors.map((c) => (
                 <button
                   key={c.name}
@@ -222,15 +222,17 @@ export function ProductView({ product }: { product: Product }) {
           </ul>
         </motion.div>
 
-        <div className="mt-8">
-          <AccordionItem title="Product details" defaultOpen>
-            <ul className="list-inside list-disc space-y-1 marker:text-blood">
-              {product.details.map((d) => (
-                <li key={d}>{d}</li>
-              ))}
-            </ul>
-          </AccordionItem>
-        </div>
+        {product.details.length > 0 && (
+          <div className="mt-8">
+            <AccordionItem title="Product details" defaultOpen>
+              <ul className="list-inside list-disc space-y-1 break-words marker:text-blood">
+                {product.details.map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
+            </AccordionItem>
+          </div>
+        )}
       </div>
     </div>
   );

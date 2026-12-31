@@ -26,8 +26,8 @@ export function Gallery({
 
   return (
     <div className="flex flex-col-reverse gap-4 md:flex-row">
-      {/* Thumbnails */}
-      <div className="flex gap-3 md:flex-col">
+      {/* Thumbnails: a swipeable row on phones, a column beside the photo on larger screens */}
+      <div className="-mx-1 flex gap-3 overflow-x-auto px-1 py-1 md:mx-0 md:flex-col md:overflow-visible md:px-0" data-lenis-prevent>
         {images.map((src, i) => (
           <button
             key={src + i}
@@ -36,7 +36,7 @@ export function Gallery({
             aria-label={`Show image ${i + 1}`}
             aria-current={i === index}
             className={cn(
-              "relative h-24 w-20 overflow-hidden rounded-xl ring-2 transition-all duration-300",
+              "relative h-20 w-16 shrink-0 overflow-hidden rounded-xl ring-2 transition-all duration-300 md:h-24 md:w-20",
               i === index ? "ring-blood" : "opacity-50 ring-transparent hover:opacity-100",
             )}
           >
@@ -48,7 +48,7 @@ export function Gallery({
       {/* Main image */}
       <div
         ref={mediaRef}
-        className="relative aspect-[4/5] flex-1 overflow-hidden rounded-[2rem] bg-ink-800 ring-1 ring-white/10 md:cursor-zoom-in"
+        className="relative aspect-[4/5] w-full min-w-0 flex-1 overflow-hidden rounded-[2rem] bg-ink-800 ring-1 ring-white/10 md:cursor-zoom-in"
         onPointerMove={(e) => {
           if (e.pointerType !== "mouse") return;
           const r = e.currentTarget.getBoundingClientRect();
