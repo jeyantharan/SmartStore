@@ -67,7 +67,7 @@ export function CartPageClient() {
             </motion.span>
           </div>
           <EnquireButton items={items} size="lg" className="w-full" />
-          <p className="text-center text-xs text-bone-muted">WhatsApp opens with these items listed. Tap send, and we&apos;ll reply about availability.</p>
+          <p className="text-center text-xs text-bone-muted">WhatsApp opens with your items listed. Tap send, and we&apos;ll confirm your order.</p>
         </div>
       </aside>
     </div>

@@ -80,25 +80,25 @@ export function buildEnquiryMessage(lines: OrderLine[]) {
     .join("\n");
   const total = lines.reduce((sum, l) => sum + l.qty * l.price, 0);
   return [
-    `Hi ${siteConfig.name}! I'd like to ask about ${lines.length === 1 ? "this item" : "these items"}:`,
+    `Hi ${siteConfig.name}! I'd like to buy ${lines.length === 1 ? "this item" : "these items"}:`,
     "",
     items,
     "",
     `Items total: ${formatLKR(total)}`,
     "",
-    lines.length === 1 ? "Is it available?" : "Are they available?",
+    "Please confirm my order. Thank you!",
   ].join("\n");
 }
 
 export function buildBuyNowMessage(line: OrderLine, productUrl?: string) {
   return [
-    `Hi ${siteConfig.name}! I'd like to ask about this item:`,
+    `Hi ${siteConfig.name}! I'd like to buy this item:`,
     "",
     `*${line.name}*${variant(line)}`,
     `Qty: ${line.qty} × ${formatLKR(line.price)} = ${formatLKR(line.qty * line.price)}`,
     productUrl ? `\n${productUrl}` : null,
     "",
-    "Is it available?",
+    "Please confirm my order. Thank you!",
   ]
     .filter((l) => l !== null)
     .join("\n");

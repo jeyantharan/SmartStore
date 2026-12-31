@@ -199,7 +199,7 @@ export function ProductView({ product }: { product: Product }) {
             }}
             className="group flex h-12 items-center justify-center gap-2 rounded-full border border-white/15 text-sm font-bold uppercase tracking-widest transition-colors hover:border-[#25D366] hover:text-[#25D366]"
           >
-            <WhatsAppIcon className="h-5 w-5 transition-transform group-hover:scale-110" /> Enquire on WhatsApp
+            <WhatsAppIcon className="h-5 w-5 transition-transform group-hover:scale-110" /> Buy now
           </a>
 
           <AnimatePresence>
