@@ -1,12 +1,12 @@
-import { Banknote, MessageCircle, RotateCcw, Truck } from "lucide-react";
+import { BadgePercent, MessageCircle, Sparkles, Truck } from "lucide-react";
 import { Counter } from "@/components/motion/Counter";
 import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const features = [
-  { Icon: Banknote, title: "Cash on delivery", text: "Pay when your order arrives. No cards needed." },
-  { Icon: Truck, title: "Island-wide delivery", text: "Same-day in Jaffna town, 2–4 days across Sri Lanka." },
-  { Icon: RotateCcw, title: "Easy exchanges", text: "Wrong size? Exchange within 7 days, no fuss." },
+  { Icon: Sparkles, title: "Trending styles", text: "Fresh fashion, shoes, bags and beauty, picked for Jaffna." },
+  { Icon: Truck, title: "Island-wide delivery", text: "We deliver to your door anywhere in Sri Lanka." },
+  { Icon: BadgePercent, title: "Fair prices", text: "Expect more. Pay less. Great style without the big price tag." },
   { Icon: MessageCircle, title: "Order on WhatsApp", text: "Real people, quick replies, order in minutes." },
 ];
 
@@ -32,7 +32,7 @@ export function WhyUs() {
                 <span className="absolute right-6 top-5 font-display text-5xl text-white/5 transition-colors duration-500 group-hover:text-blood/30">
                   0{i + 1}
                 </span>
-                <span className="relative grid h-14 w-14 place-items-center rounded-2xl bg-blood/15 text-blood transition-all duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:bg-blood group-hover:text-white">
+                <span className="relative grid h-14 w-14 place-items-center rounded-2xl bg-blood/15 text-blood transition-all duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:bg-blood group-hover:text-snow">
                   <Icon className="h-6 w-6" />
                 </span>
                 <h3 className="relative mt-6 text-lg font-bold">{title}</h3>

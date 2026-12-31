@@ -3,10 +3,8 @@ import { Marquee } from "@/components/motion/Marquee";
 const words = [
   "Expect more. Pay less.",
   "New arrivals",
-  "Free delivery over Rs. 15,000",
-  "Cash on delivery",
+  "Trending in Jaffna",
   "Island-wide shipping",
-  "Easy exchanges",
   "Order on WhatsApp",
 ];
 
@@ -34,7 +32,7 @@ export function TickerBands() {
           <Items dark />
         </Marquee>
       </div>
-      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 rotate-2 scale-105 bg-blood py-4 text-white shadow-[0_20px_60px_-20px_rgba(225,6,0,.8)]">
+      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 rotate-2 scale-105 bg-blood py-4 text-snow shadow-[0_20px_60px_-20px_rgba(225,6,0,.8)]">
         <Marquee duration={35} pauseOnHover>
           <Items />
         </Marquee>

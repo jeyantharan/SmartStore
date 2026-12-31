@@ -32,7 +32,7 @@ export default async function OpengraphImage() {
             EXPECT MORE. PAY LESS.
           </div>
           <div style={{ fontSize: 30, color: "#d4d4d4", marginTop: 40 }}>
-            Fashion & lifestyle · Jaffna · Cash on delivery
+            Fashion & lifestyle · Jaffna · Order on WhatsApp
           </div>
         </div>
       </div>

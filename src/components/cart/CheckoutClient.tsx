@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Banknote, Building2, Check, ShieldCheck } from "lucide-react";
+import { ArrowRight, Building2, Check, ShieldCheck } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { type FormEvent, useId, useState } from "react";
@@ -17,7 +17,6 @@ type Fields = { name: string; phone: string; email: string; address: string; cit
 type Errors = Partial<Record<keyof Fields, string>>;
 
 const PAYMENTS = [
-  { key: "Cash on Delivery", label: "Cash on delivery", hint: "Pay when your order arrives", Icon: Banknote },
   { key: "Bank Transfer", label: "Bank transfer", hint: "We'll send bank details on WhatsApp", Icon: Building2 },
 ];
 
@@ -114,7 +113,7 @@ export function CheckoutClient() {
         <div className="relative grid h-28 w-28 place-items-center">
           <motion.span className="absolute inset-0 rounded-full bg-blood" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 200, damping: 14 }} />
           <motion.span className="absolute inset-0 rounded-full border-2 border-blood" initial={{ scale: 1, opacity: 1 }} animate={{ scale: 1.8, opacity: 0 }} transition={{ duration: 1.2, delay: 0.3, repeat: 2 }} />
-          <svg viewBox="0 0 52 52" className="relative h-14 w-14 text-white" aria-hidden>
+          <svg viewBox="0 0 52 52" className="relative h-14 w-14 text-snow" aria-hidden>
             <motion.path d="M14 27l8 8 16-17" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, delay: 0.35 }} />
           </svg>
         </div>
@@ -122,7 +121,7 @@ export function CheckoutClient() {
         <p className="text-bone-muted">
           Your order <b className="text-white">{done.orderId}</b> is ready in WhatsApp. Tap <b className="text-white">Send</b> there and our team will confirm it shortly.
         </p>
-        <a href={done.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-bold uppercase tracking-widest text-ink transition-transform hover:scale-105">
+        <a href={done.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-bold uppercase tracking-widest text-coal transition-transform hover:scale-105">
           <WhatsAppIcon className="h-5 w-5" /> WhatsApp didn&apos;t open? Tap here
         </a>
         <ButtonLink href="/shop" variant="outline">
@@ -196,7 +195,7 @@ export function CheckoutClient() {
           <h2 className="flex items-center gap-3 font-display text-3xl uppercase">
             <span className="grid h-9 w-9 place-items-center rounded-full bg-blood font-sans text-sm font-bold">3</span> Payment
           </h2>
-          <div role="radiogroup" aria-label="Payment method" className="grid gap-3 sm:grid-cols-2">
+          <div role="radiogroup" aria-label="Payment method" className="grid gap-3">
             {PAYMENTS.map(({ key, label, hint, Icon }) => {
               const on = f.payment === key;
               return (
@@ -208,7 +207,7 @@ export function CheckoutClient() {
                   onClick={() => setF((p) => ({ ...p, payment: key }))}
                   className={cn("relative flex items-center gap-4 rounded-2xl border p-5 text-left transition-colors", on ? "border-blood bg-blood/10" : "border-white/10 bg-ink-800 hover:border-white/30")}
                 >
-                  <span className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-xl", on ? "bg-blood text-white" : "bg-ink-700 text-bone-muted")}>
+                  <span className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-xl", on ? "bg-blood text-snow" : "bg-ink-700 text-bone-muted")}>
                     <Icon className="h-5 w-5" />
                   </span>
                   <span>
@@ -254,7 +253,7 @@ export function CheckoutClient() {
             </div>
             <div className="flex justify-between">
               <dt className="text-bone-muted">Delivery ({f.city === siteConfig.delivery.localCity ? "Jaffna" : "island-wide"})</dt>
-              <dd>{delivery === 0 ? <span className="font-bold text-volt">FREE</span> : formatLKR(delivery)}</dd>
+              <dd>{formatLKR(delivery)}</dd>
             </div>
           </dl>
           <div className="flex items-baseline justify-between border-t border-white/10 pt-4">
@@ -267,7 +266,7 @@ export function CheckoutClient() {
             type="submit"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
-            className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-blood text-sm font-bold uppercase tracking-widest text-white shadow-[0_10px_40px_-10px_rgba(225,6,0,.8)] transition-colors hover:bg-blood-dark"
+            className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-blood text-sm font-bold uppercase tracking-widest text-snow shadow-[0_10px_40px_-10px_rgba(225,6,0,.8)] transition-colors hover:bg-blood-dark"
           >
             <WhatsAppIcon className="h-5 w-5" /> Place order on WhatsApp <ArrowRight className="h-4 w-4" />
           </motion.button>

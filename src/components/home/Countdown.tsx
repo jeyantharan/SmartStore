@@ -13,7 +13,7 @@ const getServerNow = () => null;
 function Digit({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col items-center gap-2">
-      <div className="relative grid h-20 w-16 place-items-center overflow-hidden rounded-xl bg-ink font-display text-5xl text-white shadow-[inset_0_-2px_0_rgba(255,255,255,.06)] sm:h-24 sm:w-20 sm:text-6xl">
+      <div className="relative grid h-20 w-16 place-items-center overflow-hidden rounded-xl bg-coal font-display text-5xl text-snow shadow-[inset_0_-2px_0_rgba(255,255,255,.06)] sm:h-24 sm:w-20 sm:text-6xl">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={value}
@@ -26,9 +26,9 @@ function Digit({ value, label }: { value: string; label: string }) {
             {value}
           </motion.span>
         </AnimatePresence>
-        <span className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-white/5" />
+        <span className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-snow/5" />
       </div>
-      <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/80">{label}</span>
+      <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-snow/80">{label}</span>
     </div>
   );
 }

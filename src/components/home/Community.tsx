@@ -25,7 +25,7 @@ function Row({ ids, reverse }: { ids: string[]; reverse?: boolean }) {
         >
           <Image src={unsplash(id, 500)} alt="" fill sizes="224px" className="object-cover grayscale transition-all duration-700 group-hover:scale-110 group-hover:grayscale-0" />
           <span className="absolute inset-0 grid place-items-center bg-blood/0 transition-colors duration-500 group-hover:bg-blood/50">
-            <FacebookIcon className="h-8 w-8 scale-50 text-white opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-100" />
+            <FacebookIcon className="h-8 w-8 scale-50 text-snow opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-100" />
           </span>
         </a>
       ))}

@@ -1,6 +1,6 @@
 "use client";
 
-import { Banknote, Check, Heart, RotateCcw, ShoppingBag, Truck } from "lucide-react";
+import { Check, Heart, MessageCircle, ShoppingBag, Truck } from "lucide-react";
 import { AnimatePresence, motion, useAnimate } from "motion/react";
 import Link from "next/link";
 import { useRef, useState } from "react";
@@ -76,7 +76,7 @@ export function ProductView({ product }: { product: Product }) {
             </Link>
           )}
           {product.tags.includes("new") && <span className="rounded-full bg-blood px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider">New</span>}
-          {discount > 0 && <span className="rounded-full bg-volt px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-ink">Save {discount}%</span>}
+          {discount > 0 && <span className="rounded-full bg-volt px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-coal">Save {discount}%</span>}
         </motion.div>
 
         <SplitText as="h1" text={product.name} className="mt-4 block font-display text-5xl uppercase leading-[0.92] md:text-6xl" stagger={0.05} start />
@@ -130,7 +130,7 @@ export function ProductView({ product }: { product: Product }) {
                     aria-pressed={size === s}
                     className={cn(
                       "relative h-12 min-w-14 rounded-xl border px-3 text-sm font-bold transition-colors",
-                      size === s ? "border-blood text-white" : "border-white/15 text-bone-muted hover:border-white/50 hover:text-white",
+                      size === s ? "border-blood text-snow" : "border-white/15 text-bone-muted hover:border-white/50 hover:text-white",
                       sizeError && !size && "border-blood/60",
                     )}
                   >
@@ -160,7 +160,7 @@ export function ProductView({ product }: { product: Product }) {
               whileTap={{ scale: 0.97 }}
               className={cn(
                 "relative flex h-12 flex-1 items-center justify-center gap-2 overflow-hidden rounded-full px-8 text-sm font-bold uppercase tracking-widest transition-colors",
-                added ? "bg-white text-ink" : "bg-blood text-white shadow-[0_10px_40px_-10px_rgba(225,6,0,.8)] hover:bg-blood-dark",
+                added ? "bg-white text-ink" : "bg-blood text-snow shadow-[0_10px_40px_-10px_rgba(225,6,0,.8)] hover:bg-blood-dark",
               )}
             >
               <AnimatePresence mode="wait" initial={false}>
@@ -209,11 +209,10 @@ export function ProductView({ product }: { product: Product }) {
             )}
           </AnimatePresence>
 
-          <ul className="grid gap-3 rounded-2xl border border-white/10 bg-ink-800 p-5 text-sm sm:grid-cols-3">
+          <ul className="grid gap-3 rounded-2xl border border-white/10 bg-ink-800 p-5 text-sm sm:grid-cols-2">
             {[
-              { Icon: Banknote, t: "Cash on delivery" },
-              { Icon: Truck, t: `Free over ${formatLKR(siteConfig.delivery.freeOver)}` },
-              { Icon: RotateCcw, t: "7-day exchange" },
+              { Icon: MessageCircle, t: "Order on WhatsApp" },
+              { Icon: Truck, t: "Island-wide delivery" },
             ].map(({ Icon, t }) => (
               <li key={t} className="flex items-center gap-2 text-bone-muted">
                 <Icon className="h-4 w-4 shrink-0 text-blood" /> {t}
@@ -229,14 +228,6 @@ export function ProductView({ product }: { product: Product }) {
                 <li key={d}>{d}</li>
               ))}
             </ul>
-          </AccordionItem>
-          <AccordionItem title="Delivery">
-            Same-day delivery within Jaffna town for orders confirmed before 2 PM. Island-wide delivery in 2–4 working days. Delivery fee{" "}
-            {formatLKR(siteConfig.delivery.localFee)} in Jaffna, {formatLKR(siteConfig.delivery.islandFee)} elsewhere, free over{" "}
-            {formatLKR(siteConfig.delivery.freeOver)}.
-          </AccordionItem>
-          <AccordionItem title="Exchanges">
-            Exchange unworn items with tags within 7 days. Message us on WhatsApp with your order ID and we&apos;ll arrange it.
           </AccordionItem>
         </div>
       </div>

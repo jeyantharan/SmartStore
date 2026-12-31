@@ -15,12 +15,12 @@ export function SaleBanner() {
 
         <div className="relative z-10 flex flex-col gap-7 p-8 md:p-14">
           <Reveal>
-            <span className="inline-flex rounded-full bg-ink px-4 py-1.5 text-xs font-bold uppercase tracking-[0.3em] text-white">
+            <span className="inline-flex rounded-full bg-coal px-4 py-1.5 text-xs font-bold uppercase tracking-[0.3em] text-snow">
               End of season
             </span>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 className="font-display uppercase text-white">
+            <h2 className="font-display uppercase text-snow">
               <span className="block text-[22vw] leading-[0.9] md:text-[9rem]">Mega sale</span>
               <span className="mt-2 block text-4xl md:text-6xl">
                 Up to <span className="text-volt">50%</span> off
@@ -42,12 +42,12 @@ export function SaleBanner() {
             <Image src={unsplash("1595777457583-95e059d581b8", 1000)} alt="Model wearing the Scarlet Wrap Dress" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover lg:[clip-path:polygon(12%_0,100%_0,100%_100%,0_100%)]" />
             <div className="absolute inset-0 bg-gradient-to-t from-blood/60 to-transparent lg:bg-gradient-to-r" />
           </Reveal>
-          <div className="absolute bottom-6 right-6 grid h-28 w-28 place-items-center rounded-full bg-ink text-center font-display text-white shadow-2xl">
+          <div className="absolute bottom-6 right-6 grid h-28 w-28 place-items-center rounded-full bg-coal text-center font-display text-snow shadow-2xl">
             <svg viewBox="0 0 100 100" className="absolute inset-0 animate-spin-slow" aria-hidden>
               <defs>
                 <path id="sale-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
               </defs>
-              <text className="fill-white text-[10px] font-bold uppercase tracking-[0.25em]">
+              <text className="fill-snow text-[10px] font-bold uppercase tracking-[0.25em]">
                 <textPath href="#sale-circle">Limited time • Limited stock • </textPath>
               </text>
             </svg>

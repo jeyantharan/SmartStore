@@ -69,7 +69,10 @@ export function ProductCard({
             fill
             preload={preload}
             sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 50vw"
-            className="object-cover transition-[transform,opacity] duration-700 ease-out-expo group-hover/card:scale-110 group-hover/card:opacity-0"
+            className={cn(
+              "object-cover transition-[transform,opacity] duration-700 ease-out-expo group-hover/card:scale-110",
+              product.images[1] && "group-hover/card:opacity-0",
+            )}
           />
           {product.images[1] && (
             <Image
@@ -85,12 +88,12 @@ export function ProductCard({
 
         <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-1.5">
           {discount > 0 && (
-            <span className="rounded-full bg-volt px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-ink">
+            <span className="rounded-full bg-volt px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-coal">
               -{discount}%
             </span>
           )}
           {isNew && (
-            <span className="rounded-full bg-blood px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white">
+            <span className="rounded-full bg-blood px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-snow">
               New
             </span>
           )}
@@ -120,7 +123,7 @@ export function ProductCard({
           onClick={() => setPanelOpen(true)}
           aria-label={`Quick add ${product.name}`}
           className={cn(
-            "absolute bottom-3 right-3 hidden h-10 w-10 place-items-center rounded-full bg-blood text-white shadow-lg transition-all duration-300 [@media(hover:none)]:grid",
+            "absolute bottom-3 right-3 hidden h-10 w-10 place-items-center rounded-full bg-blood text-snow shadow-lg transition-all duration-300 [@media(hover:none)]:grid",
             panelOpen && "scale-0 opacity-0",
           )}
         >

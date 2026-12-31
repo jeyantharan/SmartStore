@@ -18,12 +18,11 @@ const jsonLd = {
   email: siteConfig.email,
   address: {
     "@type": "PostalAddress",
-    streetAddress: siteConfig.address.line1,
-    addressLocality: siteConfig.address.city,
+    addressLocality: siteConfig.address.line1,
+    addressRegion: siteConfig.address.city,
     addressCountry: "LK",
   },
   sameAs: [siteConfig.socials.facebook],
-  paymentAccepted: "Cash",
   currenciesAccepted: "LKR",
 };
 

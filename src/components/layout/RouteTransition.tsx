@@ -34,7 +34,7 @@ function Curtain() {
         transition={{ duration: 0.75, ease: EASE, delay: 0.38 }}
       >
         <motion.span
-          className="font-brand text-5xl font-bold text-white md:text-7xl"
+          className="font-brand text-5xl font-bold text-snow md:text-7xl"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: [0, 1, 1, 0], y: [30, 0, 0, -30] }}
           transition={{ duration: 0.6, times: [0, 0.3, 0.7, 1] }}

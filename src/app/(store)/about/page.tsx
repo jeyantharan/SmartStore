@@ -12,13 +12,13 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export const metadata: Metadata = {
   title: "About us",
-  description: "Smart Store is Jaffna's go-to destination for trending fashion and lifestyle products, with cash on delivery island-wide.",
+  description: "Smart Store is Jaffna's go-to destination for trending fashion and lifestyle products, with island-wide delivery.",
 };
 
 const values = [
   { Icon: Sparkles, title: "Always trending", text: "Fresh drops every week, picked from the styles people actually wear." },
   { Icon: Gem, title: "Quality checked", text: "Every item is inspected before it leaves our store in Jaffna." },
-  { Icon: Zap, title: "Fast & simple", text: "Order on WhatsApp in minutes. Same-day delivery in Jaffna town." },
+  { Icon: Zap, title: "Fast & simple", text: "Order on WhatsApp in minutes, delivered to your door." },
   { Icon: HeartHandshake, title: "Local & personal", text: "A Jaffna business that knows its customers by name." },
 ];
 
@@ -31,11 +31,11 @@ export default function AboutPage() {
         <div className="relative h-[560px]">
           <ParallaxImage src={unsplash("1441986300917-64674bd600d8", 1200)} alt="Inside the Smart Store shop" className="absolute left-0 top-0 h-[78%] w-[78%] rounded-[2rem]" sizes="(min-width:1024px) 40vw, 80vw" />
           <ParallaxImage src={unsplash("1523381210434-271e8be1f52b", 800)} alt="Clothing rail" className="absolute bottom-0 right-0 h-[48%] w-[46%] rounded-[2rem] ring-8 ring-ink" sizes="(min-width:1024px) 22vw, 45vw" amount={25} />
-          <div className="absolute bottom-10 left-6 rounded-2xl bg-blood px-6 py-4 shadow-2xl">
+          <div className="absolute bottom-10 left-6 rounded-2xl bg-blood px-6 py-4 text-snow shadow-2xl">
             <p className="font-display text-4xl leading-none">
               <Counter value={10000} suffix="+" />
             </p>
-            <p className="text-xs font-bold uppercase tracking-widest text-white/80">Happy customers</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-snow/80">Happy customers</p>
           </div>
         </div>
 

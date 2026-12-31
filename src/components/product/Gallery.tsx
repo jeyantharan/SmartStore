@@ -91,7 +91,7 @@ export function Gallery({
 
         <div className="pointer-events-none absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-1.5 md:hidden">
           {images.map((_, i) => (
-            <span key={i} className={cn("h-1.5 rounded-full transition-all", i === index ? "w-6 bg-blood" : "w-1.5 bg-white/50")} />
+            <span key={i} className={cn("h-1.5 rounded-full transition-all", i === index ? "w-6 bg-blood" : "w-1.5 bg-snow/50")} />
           ))}
         </div>
       </div>

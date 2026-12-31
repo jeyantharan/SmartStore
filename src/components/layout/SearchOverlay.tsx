@@ -7,11 +7,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { categories } from "@/data/categories";
-import { finalPrice, products } from "@/data/products";
+import { finalPrice, type Product } from "@/data/products";
+import { useCatalog } from "@/components/providers/CatalogProvider";
 import { formatLKR } from "@/lib/format";
 import { useUI } from "@/store/ui";
 
-export function searchProducts(q: string) {
+export function searchProducts(products: Product[], q: string) {
   const term = q.trim().toLowerCase();
   if (!term) return [];
   return products.filter(
@@ -26,8 +27,9 @@ export function SearchOverlay() {
   const open = useUI((s) => s.searchOpen);
   const setOpen = useUI((s) => s.setSearchOpen);
   const router = useRouter();
+  const { products } = useCatalog();
   const [q, setQ] = useState("");
-  const results = useMemo(() => searchProducts(q).slice(0, 6), [q]);
+  const results = useMemo(() => searchProducts(products, q).slice(0, 6), [products, q]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

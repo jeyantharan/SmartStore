@@ -7,7 +7,6 @@ import { formatLKR } from "@/lib/format";
 import { cartCount, cartSubtotal, useCart, useCartHydrated } from "@/store/cart";
 import { ButtonLink } from "@/components/ui/Button";
 import { CartLine } from "./CartLine";
-import { FreeDeliveryBar } from "./FreeDeliveryBar";
 
 export function CartPageClient() {
   const hydrated = useCartHydrated();
@@ -61,7 +60,6 @@ export function CartPageClient() {
       <aside className="lg:sticky lg:top-28 lg:self-start">
         <div className="space-y-5 rounded-[2rem] border border-white/10 bg-ink-800 p-7">
           <h2 className="font-display text-3xl uppercase">Summary</h2>
-          <FreeDeliveryBar subtotal={subtotal} />
           <dl className="space-y-3 text-sm">
             <div className="flex justify-between">
               <dt className="text-bone-muted">Subtotal</dt>
@@ -70,22 +68,20 @@ export function CartPageClient() {
             <div className="flex justify-between">
               <dt className="text-bone-muted">Delivery</dt>
               <dd className="text-bone-muted">
-                {subtotal >= siteConfig.delivery.freeOver
-                  ? "FREE"
-                  : `${formatLKR(siteConfig.delivery.localFee)}–${formatLKR(siteConfig.delivery.islandFee)}`}
+                {formatLKR(siteConfig.delivery.localFee)}–{formatLKR(siteConfig.delivery.islandFee)}
               </dd>
             </div>
           </dl>
           <div className="flex items-baseline justify-between border-t border-white/10 pt-4">
             <span className="font-bold">Estimated total</span>
-            <motion.span key={subtotal} initial={{ scale: 1.15, color: "#ff2a1f" }} animate={{ scale: 1, color: "#f5f5f5" }} className="text-2xl font-bold">
+            <motion.span key={subtotal} initial={{ scale: 1.15, color: "#ff2a1f" }} animate={{ scale: 1, color: "var(--color-bone)" }} className="text-2xl font-bold">
               {formatLKR(subtotal)}
             </motion.span>
           </div>
           <ButtonLink href="/checkout" size="lg" className="w-full">
             Checkout <ArrowRight className="h-4 w-4" />
           </ButtonLink>
-          <p className="text-center text-xs text-bone-muted">You&apos;ll confirm your order on WhatsApp. Pay cash on delivery.</p>
+          <p className="text-center text-xs text-bone-muted">You&apos;ll confirm your order and payment on WhatsApp.</p>
         </div>
       </aside>
     </div>

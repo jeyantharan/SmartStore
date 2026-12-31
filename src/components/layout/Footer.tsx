@@ -115,7 +115,7 @@ export function Footer() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-6 py-6 text-xs text-bone-muted sm:flex-row">
           <p>© {siteConfig.name}, Jaffna. All rights reserved.</p>
           <p>
-            Cash on delivery · Island-wide shipping · <span className="text-volt">Easy exchanges</span>
+            Order on WhatsApp · <span className="text-highlight">Island-wide shipping</span>
           </p>
         </div>
       </div>

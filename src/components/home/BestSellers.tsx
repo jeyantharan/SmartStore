@@ -2,15 +2,16 @@
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { animate, motion, useMotionValue } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { byTag } from "@/data/products";
+import { useCatalog } from "@/components/providers/CatalogProvider";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-const items = byTag("bestseller");
-
 /** Draggable carousel with arrow controls. */
 export function BestSellers() {
+  const { products } = useCatalog();
+  const items = useMemo(() => byTag(products, "bestseller"), [products]);
   const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);

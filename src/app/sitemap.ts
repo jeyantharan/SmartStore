@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { products } from "@/data/products";
+import { getProducts } from "@/lib/server/catalog";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const products = await getProducts();
   const base = siteConfig.url;
   return [
     { url: base, changeFrequency: "weekly", priority: 1 },

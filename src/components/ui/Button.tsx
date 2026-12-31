@@ -9,7 +9,7 @@ const base =
   "group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-semibold uppercase tracking-wider transition-[color,background-color,border-color,transform] duration-300 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-blood text-white hover:bg-blood-dark shadow-[0_10px_40px_-10px_rgba(225,6,0,.7)]",
+  primary: "bg-blood text-snow hover:bg-blood-dark shadow-[0_10px_40px_-10px_rgba(225,6,0,.7)]",
   ghost: "text-bone hover:text-blood",
   outline: "border border-bone/25 text-bone hover:border-blood hover:text-white",
   light: "bg-bone text-ink hover:bg-white",

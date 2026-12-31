@@ -56,7 +56,7 @@ export function buildOrderMessage(input: {
     items,
     "",
     `Subtotal: ${formatLKR(subtotal)}`,
-    `Delivery: ${delivery === 0 ? "FREE" : formatLKR(delivery)}`,
+    `Delivery: ${formatLKR(delivery)}`,
     `*Total: ${formatLKR(total)}*`,
     "",
     "*Customer*",

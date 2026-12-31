@@ -44,7 +44,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
               type="button"
               onClick={onClose}
               aria-label="Close menu"
-              className="grid h-11 w-11 place-items-center rounded-full border border-white/15 transition-colors hover:border-blood hover:bg-blood"
+              className="grid h-11 w-11 place-items-center rounded-full border border-white/15 transition-colors hover:border-blood hover:bg-blood hover:text-snow"
             >
               <X className="h-5 w-5" />
             </button>

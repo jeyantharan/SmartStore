@@ -6,7 +6,6 @@ import { useEffect } from "react";
 import { formatLKR } from "@/lib/format";
 import { cartCount, cartSubtotal, useCart } from "@/store/cart";
 import { CartLine } from "@/components/cart/CartLine";
-import { FreeDeliveryBar } from "@/components/cart/FreeDeliveryBar";
 import { ButtonLink } from "@/components/ui/Button";
 
 export function CartDrawer() {
@@ -71,9 +70,6 @@ export function CartDrawer() {
             </div>
           ) : (
             <>
-              <div className="px-6 pt-4">
-                <FreeDeliveryBar subtotal={subtotal} />
-              </div>
               <ul data-lenis-prevent className="flex-1 overflow-y-auto overscroll-contain px-6">
                 <AnimatePresence initial={false}>
                   {items.map((item) => (
@@ -86,7 +82,7 @@ export function CartDrawer() {
                   <span className="text-bone-muted">Subtotal</span>
                   <span className="text-xl font-bold">{formatLKR(subtotal)}</span>
                 </div>
-                <p className="text-xs text-bone-muted">Delivery calculated at checkout. Cash on delivery available.</p>
+                <p className="text-xs text-bone-muted">Delivery calculated at checkout.</p>
                 <div className="grid grid-cols-2 gap-3">
                   <ButtonLink href="/cart" variant="outline" onClick={close}>
                     View bag

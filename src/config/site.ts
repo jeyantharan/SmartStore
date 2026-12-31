@@ -1,25 +1,27 @@
 /**
- * Store details in one place. Everything here is a PLACEHOLDER.
- * Replace with Smart Store's real phone, WhatsApp, address and links.
+ * Store details in one place. Phone, WhatsApp and address are real.
+ * Still placeholders: email, domain, Instagram and TikTok links, and opening hours.
  */
 export const siteConfig = {
   name: "Smart Store",
   shortName: "SMART STORE",
   tagline: "Expect more. Pay less.",
   description:
-    "Smart Store, Jaffna: trending fashion for men and women, shoes, bags, beauty and accessories. Cash on delivery and island-wide shipping.",
+    "Smart Store, Jaffna: trending fashion for men and women, shoes, bags, beauty and accessories. Order on WhatsApp, with island-wide delivery.",
   url: "https://smartstore.lk", // placeholder domain
 
-  // WhatsApp number in international format, digits only (no +, spaces or dashes).
-  whatsapp: "94770000000",
-  phone: "+94 77 000 0000",
+  // WhatsApp number that receives orders: international format, digits only (no +, spaces or dashes).
+  whatsapp: "94779900299",
+  whatsappDisplay: "+94 77 990 0299",
+  // Phone number for calls.
+  phone: "+94 76 926 6970",
   email: "hello@smartstore.lk",
   address: {
-    line1: "Hospital Road",
+    line1: "Nelliyadi",
     city: "Jaffna",
     country: "Sri Lanka",
   },
-  mapEmbedUrl: "https://www.google.com/maps?q=Jaffna%2C%20Sri%20Lanka&output=embed",
+  mapEmbedUrl: "https://www.google.com/maps?q=Nelliyadi%2C%20Jaffna%2C%20Sri%20Lanka&output=embed",
   hours: [
     { days: "Monday – Saturday", time: "9:00 AM – 9:00 PM" },
     { days: "Sunday", time: "10:00 AM – 6:00 PM" },
@@ -35,6 +37,7 @@ export const siteConfig = {
     localCity: "Jaffna",
     localFee: 300,
     islandFee: 450,
+    // Not offered at the moment: no free-delivery threshold. Only FreeDeliveryBar (unused) reads this.
     freeOver: 15000,
   },
 

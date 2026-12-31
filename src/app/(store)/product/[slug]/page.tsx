@@ -5,19 +5,25 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { siteConfig } from "@/config/site";
 import { getCategory } from "@/data/categories";
-import { getProduct, products, relatedProducts } from "@/data/products";
+import { relatedProducts } from "@/data/products";
+import { getProductBySlug, getProducts } from "@/lib/server/catalog";
 import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 import { ProductView } from "@/components/product/ProductView";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+// Products added later render on first visit and are then cached (ISR).
+const PLACEHOLDER = "__no-products__";
+
+export async function generateStaticParams() {
+  const products = await getProducts();
+  // Cache Components needs at least one param, even when the catalogue is empty.
+  return products.length ? products.map((p) => ({ slug: p.slug })) : [{ slug: PLACEHOLDER }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/product/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await getProductBySlug(slug);
   if (!product) return { title: "Product not found" };
   return {
     title: product.name,
@@ -57,11 +63,11 @@ function ProductSkeleton() {
 
 async function ProductContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = slug === PLACEHOLDER ? undefined : await getProductBySlug(slug);
   if (!product) notFound();
 
   const category = getCategory(product.category);
-  const related = relatedProducts(product, 4);
+  const related = relatedProducts(await getProducts(), product, 4);
 
   const jsonLd = {
     "@context": "https://schema.org",

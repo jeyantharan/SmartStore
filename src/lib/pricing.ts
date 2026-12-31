@@ -1,9 +1,8 @@
 import { siteConfig } from "@/config/site";
 
 export function deliveryFee(subtotal: number, city?: string) {
-  const { localCity, localFee, islandFee, freeOver } = siteConfig.delivery;
+  const { localCity, localFee, islandFee } = siteConfig.delivery;
   if (subtotal <= 0) return 0;
-  if (subtotal >= freeOver) return 0;
   return city === localCity ? localFee : islandFee;
 }
 

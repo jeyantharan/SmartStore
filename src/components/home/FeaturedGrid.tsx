@@ -2,8 +2,8 @@
 
 import { ArrowRight } from "lucide-react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { useState } from "react";
-import { products } from "@/data/products";
+import { useMemo, useState } from "react";
+import { useCatalog } from "@/components/providers/CatalogProvider";
 import { cn } from "@/lib/utils";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { ButtonLink } from "@/components/ui/Button";
@@ -17,9 +17,9 @@ const tabs = [
   { key: "accessories", label: "Accessories" },
 ] as const;
 
-const newest = [...products].sort((a, b) => a.order - b.order);
-
 export function FeaturedGrid() {
+  const { products } = useCatalog();
+  const newest = useMemo(() => [...products].sort((a, b) => a.order - b.order), [products]);
   const [tab, setTab] = useState<(typeof tabs)[number]["key"]>("all");
   const list = (tab === "all" ? newest : newest.filter((p) => p.category === tab)).slice(0, 8);
 
@@ -38,7 +38,7 @@ export function FeaturedGrid() {
                 onClick={() => setTab(t.key)}
                 className={cn(
                   "relative rounded-full px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors",
-                  tab === t.key ? "text-white" : "text-bone-muted hover:text-white",
+                  tab === t.key ? "text-snow" : "text-bone-muted hover:text-white",
                 )}
               >
                 {tab === t.key && (

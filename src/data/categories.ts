@@ -54,6 +54,8 @@ export const categories: Category[] = [
   },
 ];
 
+export const CATEGORY_SLUGS = categories.map((c) => c.slug);
+
 export function getCategory(slug: string) {
   return categories.find((c) => c.slug === slug);
 }

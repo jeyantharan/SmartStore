@@ -3,18 +3,19 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import { categories } from "@/data/categories";
-import { products } from "@/data/products";
+import { useCatalog } from "@/components/providers/CatalogProvider";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { SplitText } from "@/components/motion/SplitText";
 
-const counts = Object.fromEntries(
-  categories.map((c) => [c.slug, products.filter((p) => p.category === c.slug).length]),
-);
-
 /** Desktop: pinned section that scrolls horizontally. Mobile: swipeable row. */
 export function CategoryScroller() {
+  const { products } = useCatalog();
+  const counts = useMemo(
+    () => Object.fromEntries(categories.map((c) => [c.slug, products.filter((p) => p.category === c.slug).length])),
+    [products],
+  );
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
@@ -89,7 +90,7 @@ export function CategoryScroller() {
                   <h3 className="font-display text-5xl uppercase leading-none">{c.name}</h3>
                   <p className="mt-2 max-w-[16rem] text-sm text-bone/80">{c.blurb}</p>
                 </div>
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-white text-ink transition-all duration-500 ease-out-expo group-hover:rotate-45 group-hover:bg-blood group-hover:text-white">
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-snow text-coal transition-all duration-500 ease-out-expo group-hover:rotate-45 group-hover:bg-blood group-hover:text-snow">
                   <ArrowUpRight className="h-6 w-6" />
                 </span>
               </div>

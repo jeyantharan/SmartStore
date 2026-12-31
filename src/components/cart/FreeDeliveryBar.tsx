@@ -14,11 +14,11 @@ export function FreeDeliveryBar({ subtotal }: { subtotal: number }) {
         {remaining > 0 ? (
           <span>
             Add <b className="text-white">{formatLKR(remaining)}</b> more for{" "}
-            <b className="text-volt">FREE delivery</b>
+            <b className="text-highlight">FREE delivery</b>
           </span>
         ) : (
           <span>
-            You&apos;ve unlocked <b className="text-volt">FREE delivery</b> 🎉
+            You&apos;ve unlocked <b className="text-highlight">FREE delivery</b> 🎉
           </span>
         )}
       </p>

@@ -18,8 +18,14 @@
 
   /* Yellow (sparingly) */
   --color-volt: #facc15;
+  /* Yellow used as text on page backgrounds (darkens in light mode to stay readable) */
+  --color-highlight: #facc15;
   /* Brand gold from the logo wordmark */
   --color-gold: #e1c24d;
+
+  /* Fixed colours that never change with the theme (text on red, photos, yellow) */
+  --color-snow: #ffffff;
+  --color-coal: #0a0a0a;
 
   --font-display: var(--font-anton), "Impact", sans-serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -80,6 +86,38 @@
     scrollbar-width: thin;
     scrollbar-color: var(--color-blood) var(--color-ink-800);
   }
+}
+
+/*
+ * Light mode: the same tokens with light values. "white" is the strongest text
+ * colour on page surfaces, so it turns near-black here. Anything that must stay
+ * white (text on red or photos) uses `snow`; dark text on yellow uses `coal`.
+ */
+html.light {
+  color-scheme: light;
+  --color-ink: #f6f4f1;
+  --color-ink-800: #ffffff;
+  --color-ink-700: #ece9e4;
+  --color-ink-600: #d6d1c9;
+  --color-bone: #141414;
+  --color-bone-muted: #5c5c5c;
+  --color-white: #141414;
+  --color-gold: #a8820f;
+  --color-highlight: #a16207;
+  --color-blood-glow: #c80500;
+}
+/* Theme switch: the new theme grows in a circle (driven from ThemeToggle). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.light ::placeholder {
+  color: #8f8a83;
+}
+html.light .grain::after {
+  opacity: 0.035;
 }
 
 /* Lenis smooth scroll */

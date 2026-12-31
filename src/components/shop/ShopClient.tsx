@@ -5,7 +5,7 @@ import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { categories } from "@/data/categories";
-import { products } from "@/data/products";
+import { useCatalog } from "@/components/providers/CatalogProvider";
 import { applyFilters, priceBuckets, readFilters, sortOptions, tagOptions } from "@/lib/shopFilters";
 import { cn } from "@/lib/utils";
 import { ProductCard } from "./ProductCard";
@@ -18,7 +18,8 @@ export function ShopClient() {
   const params = useSearchParams();
   const router = useRouter();
   const filters = useMemo(() => readFilters(new URLSearchParams(params.toString())), [params]);
-  const list = useMemo(() => applyFilters(products, filters), [filters]);
+  const { products } = useCatalog();
+  const list = useMemo(() => applyFilters(products, filters), [products, filters]);
   const [sheetOpen, setSheetOpen] = useState(false);
 
   // Search box: local state, synced to ?q= after a short pause.
@@ -71,7 +72,7 @@ export function ShopClient() {
                   onClick={() => update({ category: c.slug })}
                   className={cn(
                     "relative rounded-full border px-5 py-2.5 text-sm font-bold uppercase tracking-wider transition-colors",
-                    on ? "border-blood text-white" : "border-white/10 text-bone-muted hover:border-white/30 hover:text-white",
+                    on ? "border-blood text-snow" : "border-white/10 text-bone-muted hover:border-white/30 hover:text-white",
                   )}
                 >
                   {on && <motion.span layoutId="cat-pill" className="absolute inset-0 rounded-full bg-blood" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
@@ -147,7 +148,7 @@ export function ShopClient() {
                     exit={{ opacity: 0, scale: 0.8 }}
                     type="button"
                     onClick={() => update(c.clear)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-blood/15 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-blood/40 transition-colors hover:bg-blood"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-blood/15 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-blood/40 transition-colors hover:bg-blood hover:text-snow"
                   >
                     {c.label} <X className="h-3 w-3" />
                   </motion.button>

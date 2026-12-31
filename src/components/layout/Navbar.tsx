@@ -10,6 +10,7 @@ import { cartCount, useCart } from "@/store/cart";
 import { useUI } from "@/store/ui";
 import { useWishlist } from "@/store/wishlist";
 import { Logo } from "@/components/ui/Logo";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { cn } from "@/lib/utils";
 import { MobileMenu } from "./MobileMenu";
 
@@ -67,7 +68,7 @@ function CountBadge({ count, pulse }: { count: number; pulse?: number }) {
       initial={{ scale: pulse ? 1.9 : 0.5 }}
       animate={{ scale: 1 }}
       transition={{ type: "spring", stiffness: 500, damping: 14 }}
-      className="absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-blood px-1 text-[10px] font-bold text-white"
+      className="absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-blood px-1 text-[10px] font-bold text-snow"
     >
       {count}
     </motion.span>
@@ -124,6 +125,7 @@ export function Navbar() {
             >
               <Search className="h-5 w-5" />
             </button>
+            <ThemeToggle />
             <Link
               href="/wishlist"
               aria-label={`Wishlist (${wishCount} items)`}

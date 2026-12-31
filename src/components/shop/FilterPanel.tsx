@@ -1,7 +1,7 @@
 "use client";
 
 import { Check } from "lucide-react";
-import { allColors, allSizes } from "@/data/products";
+import { useCatalog } from "@/components/providers/CatalogProvider";
 import { priceBuckets, tagOptions, type ShopFilters } from "@/lib/shopFilters";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +19,7 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
 const toggleIn = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
 export function FilterPanel({ filters, update }: { filters: ShopFilters; update: Update }) {
+  const { sizes: allSizes, colors: allColors } = useCatalog();
   return (
     <div className="space-y-6">
       <Group title="Collection">
@@ -33,7 +34,7 @@ export function FilterPanel({ filters, update }: { filters: ShopFilters; update:
                 onClick={() => update({ tag: on ? null : t.key })}
                 className={cn(
                   "rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all",
-                  on ? "border-blood bg-blood text-white" : "border-white/15 text-bone-muted hover:border-white/40 hover:text-white",
+                  on ? "border-blood bg-blood text-snow" : "border-white/15 text-bone-muted hover:border-white/40 hover:text-white",
                 )}
               >
                 {t.label}
@@ -62,7 +63,7 @@ export function FilterPanel({ filters, update }: { filters: ShopFilters; update:
                     on ? "border-blood bg-blood" : "border-white/25 group-hover:border-white/60",
                   )}
                 >
-                  <span className={cn("h-1.5 w-1.5 rounded-full bg-white transition-transform", on ? "scale-100" : "scale-0")} />
+                  <span className={cn("h-1.5 w-1.5 rounded-full bg-snow transition-transform", on ? "scale-100" : "scale-0")} />
                 </span>
                 <span className={on ? "text-white" : "text-bone-muted group-hover:text-white"}>{b.label}</span>
               </button>
@@ -83,7 +84,7 @@ export function FilterPanel({ filters, update }: { filters: ShopFilters; update:
                 onClick={() => update({ size: toggleIn(filters.sizes, s).join(",") || null })}
                 className={cn(
                   "min-w-11 rounded-lg border px-2.5 py-2 text-xs font-bold transition-all",
-                  on ? "border-blood bg-blood text-white" : "border-white/15 text-bone-muted hover:border-white/40 hover:text-white",
+                  on ? "border-blood bg-blood text-snow" : "border-white/15 text-bone-muted hover:border-white/40 hover:text-white",
                 )}
               >
                 {s}
@@ -111,7 +112,7 @@ export function FilterPanel({ filters, update }: { filters: ShopFilters; update:
                 )}
                 style={{ backgroundColor: c.hex }}
               >
-                {on && <Check className="h-4 w-4 text-white mix-blend-difference" />}
+                {on && <Check className="h-4 w-4 text-snow mix-blend-difference" />}
               </button>
             );
           })}

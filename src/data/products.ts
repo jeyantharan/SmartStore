@@ -45,7 +45,11 @@ const ONE = ["One Size"];
 
 const img = (a: string, b: string) => [unsplash(a), unsplash(b)];
 
-export const products: Product[] = [
+/**
+ * Sample catalogue. The shop shows these only while no database is configured
+ * (MONGODB_URI unset). The admin can also import them into MongoDB in one click.
+ */
+export const sampleProducts: Product[] = [
   // ───────── Men ─────────
   {
     id: "p01",
@@ -492,31 +496,26 @@ export const products: Product[] = [
   },
 ];
 
-export function getProduct(slug: string) {
-  return products.find((p) => p.slug === slug);
+export const PRODUCT_TAGS: ProductTag[] = ["new", "bestseller", "sale", "featured"];
+
+export const finalPrice = (p: Product) => p.salePrice ?? p.price;
+
+export function byTag(list: Product[], tag: ProductTag) {
+  return list.filter((p) => p.tags.includes(tag));
 }
 
-export function getProductById(id: string) {
-  return products.find((p) => p.id === id);
-}
-
-export function byTag(tag: ProductTag) {
-  return products.filter((p) => p.tags.includes(tag));
-}
-
-export function relatedProducts(product: Product, limit = 4) {
-  const same = products.filter(
-    (p) => p.category === product.category && p.id !== product.id,
-  );
-  const others = products.filter(
+export function relatedProducts(list: Product[], product: Product, limit = 4) {
+  const same = list.filter((p) => p.category === product.category && p.id !== product.id);
+  const others = list.filter(
     (p) => p.category !== product.category && p.tags.includes("bestseller"),
   );
   return [...same, ...others].slice(0, limit);
 }
 
-export const finalPrice = (p: Product) => p.salePrice ?? p.price;
+export function sizesOf(list: Product[]) {
+  return Array.from(new Set(list.flatMap((p) => p.sizes)));
+}
 
-export const allSizes = Array.from(new Set(products.flatMap((p) => p.sizes)));
-export const allColors = Array.from(
-  new Map(products.flatMap((p) => p.colors).map((c) => [c.name, c])).values(),
-);
+export function colorsOf(list: Product[]) {
+  return Array.from(new Map(list.flatMap((p) => p.colors).map((c) => [c.name, c])).values());
+}

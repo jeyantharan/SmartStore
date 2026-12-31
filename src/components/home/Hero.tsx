@@ -94,7 +94,7 @@ export function Hero() {
             transition={{ duration: 0.8, ease: EASE, delay: 0.7 }}
             className="mt-7 max-w-md text-base leading-relaxed text-bone-muted md:text-lg"
           >
-            Trending fashion, shoes, bags and beauty, picked for Jaffna. Order in a tap on WhatsApp and pay cash on delivery.
+            Trending fashion, shoes, bags and beauty, picked for Jaffna. Order in a tap on WhatsApp, delivered island-wide.
           </motion.p>
 
           <motion.div
@@ -124,7 +124,7 @@ export function Hero() {
             {[
               ["10K+", "Happy customers"],
               ["500+", "Styles in store"],
-              ["COD", "Island-wide"],
+              ["24/7", "Order online"],
             ].map(([v, l]) => (
               <div key={l}>
                 <dt className="sr-only">{l}</dt>
@@ -164,7 +164,7 @@ export function Hero() {
                 <path id="circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
               </defs>
               <circle cx="50" cy="50" r="49" className="fill-blood" />
-              <text className="fill-white text-[10.5px] font-bold uppercase tracking-[0.2em]">
+              <text className="fill-snow text-[10.5px] font-bold uppercase tracking-[0.2em]">
                 <textPath href="#circle">New Season • Smart Store • </textPath>
               </text>
             </svg>

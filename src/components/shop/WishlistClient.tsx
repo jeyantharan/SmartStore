@@ -2,12 +2,13 @@
 
 import { Heart } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { products } from "@/data/products";
+import { useCatalog } from "@/components/providers/CatalogProvider";
 import { useWishlist, useWishlistHydrated } from "@/store/wishlist";
 import { ButtonLink } from "@/components/ui/Button";
 import { ProductCard } from "./ProductCard";
 
 export function WishlistClient() {
+  const { products } = useCatalog();
   const hydrated = useWishlistHydrated();
   const ids = useWishlist((s) => s.ids);
   const list = products.filter((p) => ids.includes(p.id));

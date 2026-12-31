@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const tel = siteConfig.phone.replace(/\s/g, "");
 
 const cards = [
-  { Icon: WhatsAppIcon, title: "WhatsApp", value: siteConfig.phone, href: `https://wa.me/${siteConfig.whatsapp}`, external: true },
+  { Icon: WhatsAppIcon, title: "WhatsApp", value: siteConfig.whatsappDisplay, href: `https://wa.me/${siteConfig.whatsapp}`, external: true },
   { Icon: Phone, title: "Call us", value: siteConfig.phone, href: `tel:${tel}` },
   { Icon: Mail, title: "Email", value: siteConfig.email, href: `mailto:${siteConfig.email}` },
   { Icon: MapPin, title: "Visit", value: `${siteConfig.address.line1}, ${siteConfig.address.city}`, href: "#map" },
@@ -35,13 +35,13 @@ export default function ContactPage() {
               <a
                 href={href}
                 {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                className="group flex h-full flex-col gap-5 rounded-3xl border border-white/10 bg-ink-800 p-7 transition-all duration-500 hover:-translate-y-2 hover:border-blood hover:bg-blood"
+                className="group flex h-full flex-col gap-5 rounded-3xl border border-white/10 bg-ink-800 p-7 transition-all duration-500 hover:-translate-y-2 hover:border-blood hover:bg-blood hover:text-snow"
               >
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-blood/15 text-blood transition-colors group-hover:bg-white group-hover:text-blood">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-blood/15 text-blood transition-colors group-hover:bg-snow group-hover:text-blood">
                   <Icon className="h-5 w-5" />
                 </span>
                 <span>
-                  <span className="block text-xs font-bold uppercase tracking-[0.25em] text-bone-muted group-hover:text-white/80">{title}</span>
+                  <span className="block text-xs font-bold uppercase tracking-[0.25em] text-bone-muted group-hover:text-snow/80">{title}</span>
                   <span className="mt-1 block break-words font-semibold">{value}</span>
                 </span>
               </a>
@@ -77,7 +77,7 @@ export default function ContactPage() {
               src={siteConfig.mapEmbedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0 h-full w-full [filter:grayscale(1)_invert(0.92)_contrast(1.1)]"
+              className="absolute inset-0 h-full w-full [filter:grayscale(1)_invert(0.92)_contrast(1.1)] [html.light_&]:[filter:grayscale(1)_contrast(1.05)]"
             />
             <div className="pointer-events-none absolute inset-0 bg-blood/10 mix-blend-multiply" />
           </Reveal>
