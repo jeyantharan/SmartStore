@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const values = [
   { Icon: Sparkles, title: "Always trending", text: "Fresh drops every week, picked from the styles people actually wear." },
   { Icon: Gem, title: "Quality checked", text: "Every item is inspected before it leaves our store in Jaffna." },
-  { Icon: Zap, title: "Fast & simple", text: "Order on WhatsApp in minutes, delivered to your door." },
+  { Icon: Zap, title: "Fast & simple", text: "Message us on WhatsApp and get a quick reply." },
   { Icon: HeartHandshake, title: "Local & personal", text: "A Jaffna business that knows its customers by name." },
 ];
 
@@ -49,7 +49,7 @@ export default function AboutPage() {
               Smart Store started with a simple idea: people in Jaffna deserve the same trending styles as anywhere else, at fair prices, without the hassle.
             </p>
             <p>
-              Today we bring together clothing for men and women, sneakers, bags, beauty and accessories, all in one place. Browse online, order on WhatsApp, and pay when it arrives at your door.
+              Today we bring together clothing for men and women, sneakers, bags, beauty and accessories, all in one place. Browse online and send us your enquiry on WhatsApp.
             </p>
             <p className="text-white">Bold style, honest prices, real people. That&apos;s Smart Store.</p>
           </Reveal>

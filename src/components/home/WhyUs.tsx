@@ -7,7 +7,7 @@ const features = [
   { Icon: Sparkles, title: "Trending styles", text: "Fresh fashion, shoes, bags and beauty, picked for Jaffna." },
   { Icon: Truck, title: "Island-wide delivery", text: "We deliver to your door anywhere in Sri Lanka." },
   { Icon: BadgePercent, title: "Fair prices", text: "Expect more. Pay less. Great style without the big price tag." },
-  { Icon: MessageCircle, title: "Order on WhatsApp", text: "Real people, quick replies, order in minutes." },
+  { Icon: MessageCircle, title: "Enquire on WhatsApp", text: "Real people and quick replies to your questions." },
 ];
 
 const stats = [

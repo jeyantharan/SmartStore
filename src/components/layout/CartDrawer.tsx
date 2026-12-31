@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import { formatLKR } from "@/lib/format";
 import { cartCount, cartSubtotal, useCart } from "@/store/cart";
 import { CartLine } from "@/components/cart/CartLine";
+import { EnquireButton } from "@/components/cart/EnquireButton";
 import { ButtonLink } from "@/components/ui/Button";
 
 export function CartDrawer() {
@@ -82,13 +83,10 @@ export function CartDrawer() {
                   <span className="text-bone-muted">Subtotal</span>
                   <span className="text-xl font-bold">{formatLKR(subtotal)}</span>
                 </div>
-                <p className="text-xs text-bone-muted">Delivery calculated at checkout.</p>
-                <div className="grid grid-cols-2 gap-3">
-                  <ButtonLink href="/cart" variant="outline" onClick={close}>
+                <div className="grid gap-3">
+                  <EnquireButton items={items} className="w-full" />
+                  <ButtonLink href="/cart" variant="outline" onClick={close} className="w-full">
                     View bag
-                  </ButtonLink>
-                  <ButtonLink href="/checkout" onClick={close}>
-                    Checkout
                   </ButtonLink>
                 </div>
               </footer>

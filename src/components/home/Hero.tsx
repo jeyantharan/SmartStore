@@ -94,7 +94,7 @@ export function Hero() {
             transition={{ duration: 0.8, ease: EASE, delay: 0.7 }}
             className="mt-7 max-w-md text-base leading-relaxed text-bone-muted md:text-lg"
           >
-            Trending fashion, shoes, bags and beauty, picked for Jaffna. Order in a tap on WhatsApp, delivered island-wide.
+            Trending fashion, shoes, bags and beauty, picked for Jaffna. Browse online and enquire in a tap on WhatsApp.
           </motion.p>
 
           <motion.div
@@ -124,7 +124,7 @@ export function Hero() {
             {[
               ["10K+", "Happy customers"],
               ["500+", "Styles in store"],
-              ["24/7", "Order online"],
+              ["24/7", "Browse online"],
             ].map(([v, l]) => (
               <div key={l}>
                 <dt className="sr-only">{l}</dt>

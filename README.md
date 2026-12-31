@@ -1,6 +1,6 @@
 # Smart Store: Jaffna fashion e-commerce
 
-An animated storefront built with Next.js 16 (App Router, Cache Components), Tailwind CSS v4, Motion, GSAP and Lenis. Customers fill a cart and checkout form, and the order opens in WhatsApp, ready to send. Products are stored in MongoDB and managed from an admin section at `/admin`, with photos uploaded to Cloudinary. There is no payment gateway.
+An animated storefront built with Next.js 16 (App Router, Cache Components), Tailwind CSS v4, Motion, GSAP and Lenis. Customers add items to a bag and send an enquiry on WhatsApp. There is no checkout or payment on the site. Products are stored in MongoDB and managed from an admin section at `/admin`, with photos uploaded to Cloudinary. There is no payment gateway.
 
 ## Run it
 
@@ -56,7 +56,7 @@ Each admin page, Server Action and upload request checks the login itself; the p
 
 | What | Where |
 |---|---|
-| Email, opening hours, Instagram and TikTok links, domain (WhatsApp, phone and address are already real) | `src/config/site.ts` |
+| Email, opening hours, TikTok link, domain (WhatsApp, phone, address, Facebook and Instagram are already real) | `src/config/site.ts` |
 | Products and photos | the admin at `/admin` |
 | Category names, blurbs and photos | `src/data/categories.ts` |
 | Sale end date for the countdown | `saleEndsAt` in `src/config/site.ts` |
@@ -73,11 +73,13 @@ The logo is recreated as vector paths in `src/lib/logo.ts`. The original file is
 - `public/brand/smart-store-mark.svg`: standalone vector for print and social media
 - `src/app/icon.svg`, `favicon.ico`, `apple-icon.png`, `opengraph-image.tsx`: the browser tab icon, iPhone home-screen icon and link-preview image
 
-## How ordering works
+## How enquiries work
 
-1. Cart and wishlist are saved in the browser (`localStorage`, via Zustand).
-2. Checkout validates the form, then `src/lib/whatsapp.ts` builds the order message (order ID, items, totals, customer details).
-3. `https://wa.me/<number>?text=…` opens. The customer taps **Send**, and you confirm the order in WhatsApp.
+1. The bag (cart) and wishlist are saved in the browser (`localStorage`, via Zustand).
+2. **Enquire on WhatsApp** (bag page, cart drawer, product page) builds a message with the items, sizes, colours and prices (`src/lib/whatsapp.ts`).
+3. `https://wa.me/<number>?text=…` opens on the shop's WhatsApp (`whatsapp` in `src/config/site.ts`). The customer taps **Send**, and you reply in WhatsApp.
+
+There is no checkout, payment or delivery fee on the site. `/checkout` redirects to the bag.
 
 ## Project map
 

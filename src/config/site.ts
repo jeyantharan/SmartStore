@@ -1,18 +1,18 @@
 /**
  * Store details in one place. Phone, WhatsApp and address are real.
- * Still placeholders: email, domain, Instagram and TikTok links, and opening hours.
+ * Still placeholders: email, domain and opening hours. There is no TikTok yet (leave it empty to hide the icon).
  */
 export const siteConfig = {
   name: "Smart Store",
   shortName: "SMART STORE",
   tagline: "Expect more. Pay less.",
   description:
-    "Smart Store, Jaffna: trending fashion for men and women, shoes, bags, beauty and accessories. Order on WhatsApp, with island-wide delivery.",
+    "Smart Store, Jaffna: trending fashion for men and women, shoes, bags, beauty and accessories. Enquire on WhatsApp, with island-wide delivery.",
   url: "https://smartstore.lk", // placeholder domain
 
-  // WhatsApp number that receives orders: international format, digits only (no +, spaces or dashes).
-  whatsapp: "94779900299",
-  whatsappDisplay: "+94 77 990 0299",
+  // WhatsApp number that receives every enquiry: international format, digits only (no +, spaces or dashes).
+  whatsapp: "94769266970",
+  whatsappDisplay: "+94 76 926 6970",
   // Phone number for calls.
   phone: "+94 76 926 6970",
   email: "hello@smartstore.lk",
@@ -27,9 +27,9 @@ export const siteConfig = {
     { days: "Sunday", time: "10:00 AM – 6:00 PM" },
   ],
   socials: {
-    facebook: "https://www.facebook.com/p/Smart-Store-100092282472974/",
-    instagram: "#",
-    tiktok: "#",
+    facebook: "https://www.facebook.com/share/1KYvH4bYvZ/",
+    instagram: "https://www.instagram.com/smartstore__online_shop/",
+    tiktok: "",
   },
 
   currency: "LKR",

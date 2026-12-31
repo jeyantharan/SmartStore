@@ -88,7 +88,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
               <a href={siteConfig.socials.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="hover:text-blood">
                 <FacebookIcon className="h-5 w-5" />
               </a>
-              <a href={siteConfig.socials.instagram} aria-label="Instagram" className="hover:text-blood">
+              <a href={siteConfig.socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:text-blood">
                 <InstagramIcon className="h-5 w-5" />
               </a>
               <a href={`https://wa.me/${siteConfig.whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="hover:text-blood">

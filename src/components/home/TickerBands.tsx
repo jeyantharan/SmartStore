@@ -5,7 +5,7 @@ const words = [
   "New arrivals",
   "Trending in Jaffna",
   "Island-wide shipping",
-  "Order on WhatsApp",
+  "Enquire on WhatsApp",
 ];
 
 function Items({ dark }: { dark?: boolean }) {

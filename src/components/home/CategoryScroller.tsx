@@ -53,7 +53,7 @@ export function CategoryScroller() {
       <div className="flex h-full flex-col justify-center py-16 md:py-0">
         <div
           ref={track}
-          className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 md:w-max md:snap-none md:overflow-visible md:pb-0 md:pl-[6vw] md:pr-[10vw]"
+          className="flex snap-x snap-mandatory scroll-px-6 gap-5 overflow-x-auto px-6 pb-4 md:w-max md:snap-none md:overflow-visible md:pb-0 md:pl-[6vw] md:pr-[10vw]"
         >
           <div className="flex w-[80vw] shrink-0 snap-start flex-col justify-center gap-6 pr-6 md:w-[34vw]">
             <span className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-blood">

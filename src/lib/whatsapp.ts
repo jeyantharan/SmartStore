@@ -73,9 +73,26 @@ export function buildOrderMessage(input: {
     .join("\n");
 }
 
+/** Enquiry for everything in the bag. There is no checkout: the shop replies on WhatsApp. */
+export function buildEnquiryMessage(lines: OrderLine[]) {
+  const items = lines
+    .map((l, i) => `${i + 1}. *${l.name}*${variant(l)}\n    Qty ${l.qty} × ${formatLKR(l.price)}`)
+    .join("\n");
+  const total = lines.reduce((sum, l) => sum + l.qty * l.price, 0);
+  return [
+    `Hi ${siteConfig.name}! I'd like to ask about ${lines.length === 1 ? "this item" : "these items"}:`,
+    "",
+    items,
+    "",
+    `Items total: ${formatLKR(total)}`,
+    "",
+    lines.length === 1 ? "Is it available?" : "Are they available?",
+  ].join("\n");
+}
+
 export function buildBuyNowMessage(line: OrderLine, productUrl?: string) {
   return [
-    `Hi ${siteConfig.name}! I'd like to buy:`,
+    `Hi ${siteConfig.name}! I'd like to ask about this item:`,
     "",
     `*${line.name}*${variant(line)}`,
     `Qty: ${line.qty} × ${formatLKR(line.price)} = ${formatLKR(line.qty * line.price)}`,

@@ -11,7 +11,7 @@ const socials = [
   { href: siteConfig.socials.instagram, label: "Instagram", Icon: InstagramIcon },
   { href: siteConfig.socials.tiktok, label: "TikTok", Icon: TikTokIcon },
   { href: `https://wa.me/${siteConfig.whatsapp}`, label: "WhatsApp", Icon: WhatsAppIcon },
-];
+].filter((s) => s.href); // an empty link (e.g. no TikTok yet) hides that icon
 
 export function Footer() {
   return (
@@ -30,7 +30,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={label}
-                className="grid h-10 w-10 place-items-center rounded-full border border-white/15 transition-all duration-300 hover:-translate-y-1 hover:border-blood hover:bg-blood"
+                className="grid h-10 w-10 place-items-center rounded-full border border-white/15 transition-all duration-300 hover:-translate-y-1 hover:border-blood hover:bg-blood hover:text-snow"
               >
                 <Icon className="h-4 w-4" />
               </a>
@@ -115,7 +115,7 @@ export function Footer() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-6 py-6 text-xs text-bone-muted sm:flex-row">
           <p>© {siteConfig.name}, Jaffna. All rights reserved.</p>
           <p>
-            Order on WhatsApp · <span className="text-highlight">Island-wide shipping</span>
+            Enquire on WhatsApp · <span className="text-highlight">Island-wide shipping</span>
           </p>
         </div>
       </div>

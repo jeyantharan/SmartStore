@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
   title: "Shop",
-  description: "Shop clothing, shoes, bags, beauty and accessories at Smart Store, Jaffna. Order on WhatsApp, delivered island-wide.",
+  description: "Shop clothing, shoes, bags, beauty and accessories at Smart Store, Jaffna. Enquire on WhatsApp.",
 };
 
 export default function ShopPage() {

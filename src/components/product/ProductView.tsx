@@ -159,18 +159,19 @@ export function ProductView({ product }: { product: Product }) {
               onClick={onAdd}
               whileTap={{ scale: 0.97 }}
               className={cn(
-                "relative flex h-12 flex-1 items-center justify-center gap-2 overflow-hidden rounded-full px-8 text-sm font-bold uppercase tracking-widest transition-colors",
+                // Phones: own full-width row under quantity + wishlist. Larger screens: one row.
+                "relative order-last flex h-12 w-full basis-full items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full px-6 text-sm font-bold uppercase tracking-wider transition-colors sm:order-none sm:w-auto sm:flex-1 sm:basis-0 sm:px-8 sm:tracking-widest",
                 added ? "bg-white text-ink" : "bg-blood text-snow shadow-[0_10px_40px_-10px_rgba(225,6,0,.8)] hover:bg-blood-dark",
               )}
             >
               <AnimatePresence mode="wait" initial={false}>
                 {added ? (
                   <motion.span key="ok" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -20, opacity: 0 }} className="flex items-center gap-2">
-                    <Check className="h-4 w-4" /> Added to bag
+                    <Check className="h-4 w-4 shrink-0" /> Added to bag
                   </motion.span>
                 ) : (
                   <motion.span key="add" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -20, opacity: 0 }} className="flex items-center gap-2">
-                    <ShoppingBag className="h-4 w-4" /> Add to bag · {formatLKR(price * qty)}
+                    <ShoppingBag className="h-4 w-4 shrink-0" /> Add to bag · {formatLKR(price * qty)}
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -181,7 +182,7 @@ export function ProductView({ product }: { product: Product }) {
               onClick={() => toggleWish(product.id)}
               aria-label={wished ? "Remove from wishlist" : "Add to wishlist"}
               aria-pressed={wished}
-              className="grid h-12 w-12 place-items-center rounded-full border border-white/15 transition-colors hover:border-blood"
+              className="ml-auto grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/15 transition-colors hover:border-blood sm:ml-0"
             >
               <motion.span key={String(wished)} initial={{ scale: wished ? 0.2 : 1 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 12 }}>
                 <Heart className={cn("h-5 w-5", wished && "fill-blood text-blood")} />
@@ -198,20 +199,20 @@ export function ProductView({ product }: { product: Product }) {
             }}
             className="group flex h-12 items-center justify-center gap-2 rounded-full border border-white/15 text-sm font-bold uppercase tracking-widest transition-colors hover:border-[#25D366] hover:text-[#25D366]"
           >
-            <WhatsAppIcon className="h-5 w-5 transition-transform group-hover:scale-110" /> Buy now on WhatsApp
+            <WhatsAppIcon className="h-5 w-5 transition-transform group-hover:scale-110" /> Enquire on WhatsApp
           </a>
 
           <AnimatePresence>
             {added && (
               <motion.button initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} type="button" onClick={openCart} className="text-sm font-semibold text-blood underline-offset-4 hover:underline">
-                View bag & checkout →
+                View bag →
               </motion.button>
             )}
           </AnimatePresence>
 
           <ul className="grid gap-3 rounded-2xl border border-white/10 bg-ink-800 p-5 text-sm sm:grid-cols-2">
             {[
-              { Icon: MessageCircle, t: "Order on WhatsApp" },
+              { Icon: MessageCircle, t: "Quick replies on WhatsApp" },
               { Icon: Truck, t: "Island-wide delivery" },
             ].map(({ Icon, t }) => (
               <li key={t} className="flex items-center gap-2 text-bone-muted">

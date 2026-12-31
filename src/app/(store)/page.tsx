@@ -22,7 +22,7 @@ const jsonLd = {
     addressRegion: siteConfig.address.city,
     addressCountry: "LK",
   },
-  sameAs: [siteConfig.socials.facebook],
+  sameAs: [siteConfig.socials.facebook, siteConfig.socials.instagram],
   currenciesAccepted: "LKR",
 };
 
